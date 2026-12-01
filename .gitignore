@@ -1,0 +1,12 @@
+/config.toml
+/inputs/
+
+/dist/
+/dist-newstyle/
+/cabal.project.local
+/cabal.project.local~
+.ghc*
+
+__pycache__/
+*.pyc
+/.venv/

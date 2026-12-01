@@ -1,0 +1,30 @@
+cabal-version:      3.14
+name:               aoc2026
+version:            0.1.0.0
+license:            MIT
+license-file:       LICENSE
+author:             QuasiData
+maintainer:         oscar.rotander@gmail.com
+build-type:         Simple
+extra-doc-files:
+    CHANGELOG.md
+    README.md
+
+common extensions
+    default-language: GHC2021
+
+common ghc-options
+    ghc-options: -Wall -Widentities
+
+common rts-options
+    ghc-options: -rtsopts -threaded "-with-rtsopts=-N"
+
+common solution
+    import: extensions, ghc-options, rts-options
+    build-depends: base ^>=4.22.0.0
+    default-language: GHC2024
+
+executable day1
+    import:           solution
+    main-is:          Main.hs
+    hs-source-dirs:   app/day1
