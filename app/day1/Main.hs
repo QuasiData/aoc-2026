@@ -1,23 +1,23 @@
 module Main (main) where
 
-import Data.Function (on)
-import Data.List
+import Data.List (sort)
 import Data.List.NonEmpty qualified as NE
 
 sortedContainers :: String -> [Int]
-sortedContainers input = map fst $ sortBy (compare `on` snd) groups
-  where
-    -- All ids sorted
-    ids = sort $ map read (lines input)
-
-    -- [(id, count), ...] one entry for each unique id
-    groups = map (\l -> (NE.head l, NE.length l)) (NE.group ids)
+sortedContainers =
+    map snd
+        . sort
+        . map (\l -> (NE.length l, NE.head l))
+        . NE.group
+        . sort
+        . map read
+        . lines
 
 part1 :: String -> Int
-part1 = foldl' (*) 1 . take 3 . reverse . sortedContainers
+part1 = product . take 3 . reverse . sortedContainers
 
 part2 :: String -> Int
-part2 = foldl' (*) 1 . take 3 . sortedContainers
+part2 = product . take 3 . sortedContainers
 
 main :: IO ()
 main = do

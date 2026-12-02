@@ -28,3 +28,9 @@ executable day1
     import:           solution
     main-is:          Main.hs
     hs-source-dirs:   app/day1
+
+
+executable day2
+    import:           solution
+    main-is:          Main.hs
+    hs-source-dirs:   app/day2
