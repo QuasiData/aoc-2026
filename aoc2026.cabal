@@ -58,3 +58,9 @@ executable day6
     import:           solution
     main-is:          Main.hs
     hs-source-dirs:   app/day6
+
+
+executable day7
+    import:           solution
+    main-is:          Main.hs
+    hs-source-dirs:   app/day7
